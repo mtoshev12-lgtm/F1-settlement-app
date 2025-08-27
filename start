@@ -1,0 +1,6 @@
+#!/bin/bash
+# Launch Streamlit on Binder via jupyter-server-proxy using $PORT
+export PORT=${PORT:-8501}
+export STREAMLIT_SERVER_PORT=$PORT
+export STREAMLIT_SERVER_ADDRESS=0.0.0.0
+exec streamlit run app.py --server.port $PORT --server.address 0.0.0.0
